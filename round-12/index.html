@@ -1,0 +1,485 @@
+<title>House Style Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Libre+Franklin:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#EDF0EB; --surface:#FFFFFF; --ink:#1B2621; --muted:#5A6862; --line:#D3D9D3;
+  --accent:#1F5F8B; --accent-soft:#DCE8F1; --love:#2B7A4B; --love-soft:#DDEFE3;
+  --maybe:#8A6A12; --maybe-soft:#F3EAD0; --no:#A63D2C; --no-soft:#F4DEDA;
+  --grant:#1F5F8B; --kelly:#8B3A7A;
+  --display:"Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+  --body:"Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#111714; --surface:#19211D; --ink:#E4EAE6; --muted:#9BA9A2; --line:#2C3631;
+    --accent:#77AEDB; --accent-soft:#1D2F3C; --love:#6BC28F; --love-soft:#1C3326;
+    --maybe:#D9B45A; --maybe-soft:#352C15; --no:#E58A78; --no-soft:#3A211C;
+    --grant:#77AEDB; --kelly:#D38CC4;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#111714; --surface:#19211D; --ink:#E4EAE6; --muted:#9BA9A2; --line:#2C3631;
+  --accent:#77AEDB; --accent-soft:#1D2F3C; --love:#6BC28F; --love-soft:#1C3326;
+  --maybe:#D9B45A; --maybe-soft:#352C15; --no:#E58A78; --no-soft:#3A211C;
+  --grant:#77AEDB; --kelly:#D38CC4;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:15px/1.55 var(--body);padding-inline:clamp(16px,4vw,48px);padding-block:28px 64px;margin:0}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:20px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font:700 clamp(30px,4.2vw,48px)/1.05 var(--display);margin:0;text-wrap:balance}
+h2{font:700 24px/1.15 var(--display);margin:0;text-wrap:balance}
+.lede{max-width:64ch;margin:12px 0 0;color:var(--muted)}
+.who{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.who label{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{font:600 15px/1 var(--body);padding:11px 20px;border:0;background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"][data-person="grant"]{background:var(--grant);color:var(--surface)}
+.seg button[aria-pressed="true"][data-person="kelly"]{background:var(--kelly);color:var(--surface)}
+.progress{font:400 12.5px/1.4 var(--mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav.tabs button{font:600 14px/1 var(--body);padding:12px 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+nav.tabs .count{font:500 12px var(--mono);margin-left:6px;color:var(--muted)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{font:500 13px/1 var(--body);padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.sync{font:400 12px/1.3 var(--mono);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.photo{position:relative;aspect-ratio:4/3;max-width:100%;background:var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.num{position:absolute;top:10px;left:10px;font:600 12px/1 var(--mono);background:var(--ink);color:var(--ground);padding:6px 8px;border-radius:3px}
+.price{position:absolute;bottom:10px;right:10px;font:600 15px/1 var(--mono);background:var(--surface);color:var(--ink);padding:7px 9px;border-radius:3px;font-variant-numeric:tabular-nums}
+.votes{position:absolute;top:10px;right:10px;display:flex;gap:4px}
+.vote{display:inline-flex;align-items:center;gap:4px;font:600 11.5px/1 var(--mono);padding:5px 7px;border-radius:3px;background:var(--surface);color:var(--ink);border-left:3px solid var(--muted)}
+.vote.grant{border-left-color:var(--grant)} .vote.kelly{border-left-color:var(--kelly)}
+.vote svg{width:13px;height:13px}
+.v-love{color:var(--love)} .v-maybe{color:var(--maybe)} .v-no{color:var(--no)} .v-none{color:var(--muted)}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.style{font:700 21px/1.15 var(--display);margin:0;text-wrap:balance}
+.addr{margin:2px 0 0;color:var(--muted);font-size:14px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font:400 12.5px/1.4 var(--mono)}
+.facts dt{color:var(--muted)} .facts dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 11.5px/1 var(--mono);padding:5px 7px;border-radius:3px;background:var(--accent-soft);color:var(--accent)}
+.desc{margin:0;color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.desc.open{-webkit-line-clamp:unset}
+.more{align-self:flex-start;background:none;border:0;padding:0;color:var(--accent);font:500 13px var(--body);cursor:pointer}
+.rate{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.rate-head{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rate-head b{color:var(--person)}
+.verdict{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.verdict button{display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px/1.1 var(--body);padding:10px 6px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.verdict svg{width:16px;height:16px;flex:none}
+.verdict button[data-v="love"][aria-pressed="true"]{background:var(--love-soft);border-color:var(--love);color:var(--love)}
+.verdict button[data-v="maybe"][aria-pressed="true"]{background:var(--maybe-soft);border-color:var(--maybe);color:var(--maybe)}
+.verdict button[data-v="no"][aria-pressed="true"]{background:var(--no-soft);border-color:var(--no);color:var(--no)}
+.ticks{display:flex;flex-direction:column;gap:12px}
+.sec{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.sec legend{font:600 14px/1.2 var(--body);margin-bottom:6px;padding:0}
+.tick-head,.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tick-head span{font:500 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tick{display:flex;gap:8px;align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:4px;font-size:13px;line-height:1.3;cursor:pointer;min-height:44px}
+.tick input{margin:1px 0 0;width:18px;height:18px;flex:none;accent-color:var(--love)}
+.tick.dis input{accent-color:var(--no)}
+.tick.like:has(input:checked){border-color:var(--love);background:var(--love-soft)}
+.tick.dis:has(input:checked){border-color:var(--no);background:var(--no-soft)}
+.likes{display:flex;flex-wrap:wrap;gap:6px}
+.likes button{font:500 12.5px/1 var(--body);padding:7px 10px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.likes button[aria-pressed="true"]{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.likes.dis button[aria-pressed="true"]{border-color:var(--no);background:var(--no-soft);color:var(--no)}
+textarea,input[type=text]{width:100%;font:14px/1.4 var(--body);color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+textarea{min-height:48px;resize:vertical}
+.link{font:500 13px var(--body);color:var(--accent)}
+button:focus-visible,textarea:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.together{display:grid;gap:26px}
+.group h2{display:flex;align-items:baseline;gap:10px}
+.group h2 small{font:500 13px var(--mono);color:var(--muted)}
+.group p.hint{margin:4px 0 12px;color:var(--muted);font-size:14px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.row img{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block;max-width:100%}
+.row .t{font:700 17px/1.2 var(--display);margin:0}
+.row .s{margin:2px 0 0;font:400 12.5px/1.4 var(--mono);color:var(--muted)}
+.row .notes{margin:6px 0 0;font-size:13.5px}
+.row .notes span{display:block}
+.row .vs{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.empty{padding:24px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;text-align:center}
+.prefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.pref h3{font:700 19px/1.2 var(--display);margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.pref h3 i{width:10px;height:10px;border-radius:50%;display:inline-block;background:var(--person)}
+.pref .sub{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.pref ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.pref .none{color:var(--muted);margin:0}
+.bars{display:flex;flex-direction:column;gap:6px}
+.barrow{display:grid;grid-template-columns:minmax(0,1fr) 90px 26px;gap:8px;align-items:center;font-size:14px}
+.barrow .track{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.barrow .fill{display:block;height:100%;background:var(--person);min-width:6px}
+.barrow.neg .fill{background:var(--no)}
+.barrow b{font:500 12px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.share{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.share h2{font-size:20px}
+.share p{margin:6px 0 12px;color:var(--muted);font-size:14px;max-width:60ch}
+.btn{font:600 14px/1 var(--body);padding:11px 16px;border-radius:4px;border:0;background:var(--ink);color:var(--ground);cursor:pointer}
+.btn.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--ink)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.code{min-height:120px;font:12.5px/1.5 var(--mono)}
+.sendbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.saved{display:flex;flex-direction:column;gap:10px}
+.saved h2{font-size:20px}
+.saved-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.saved-item{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center;background:var(--surface);border:1px solid var(--love);border-radius:6px;padding:8px;color:var(--ink);text-decoration:none}
+.saved-item img{width:88px;aspect-ratio:4/3;object-fit:cover;border-radius:4px;max-width:100%}
+.saved-item b{font:700 16px/1.2 var(--display);display:block}
+.saved-item span{font:400 12px/1.4 var(--mono);color:var(--muted)}
+[hidden]{display:none!important}
+@media (max-width:700px){header{grid-template-columns:1fr}.who{align-items:flex-start}.progress{text-align:left}.row{grid-template-columns:84px minmax(0,1fr)}.row img{width:84px}.row .vs{grid-column:1/-1;flex-direction:row;align-items:center}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">Round 12</p>
+      <h1>New homes, nothing seen before</h1>
+      <p class="lede">Give each home a thumbs up or a thumbs down. Every one fits the brief: 2 to 4 beds, up to £1,750 pcm (£1,525 target), off-street parking, near a direct train to Waterloo or London Bridge. A flat only at 920 sq ft or more. Choose who is rating, give each home a thumbs up or down, and tap what you like or don't. <span id="mode-note"></span></p>
+    </div>
+    <div class="who">
+      <label for="p-grant">Rating as</label>
+      <div class="seg" role="group" aria-label="Rating as">
+        <button id="p-grant" data-person="grant" aria-pressed="true">Grant</button>
+        <button id="p-kelly" data-person="kelly" aria-pressed="false">Kelly</button>
+      </div>
+      <div class="progress" id="progress" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <section class="saved" aria-labelledby="sh"><h2 id="sh">Saved: the 6 you both liked</h2><div class="saved-list"><a class="saved-item" href="https://www.rightmove.co.uk/properties/92186418" target="_blank" rel="noopener"><span><strong>Chertsey</strong><br>£2,000 pcm<br>Riversdell Close, Chertsey</span></a><a class="saved-item" href="https://www.openrent.co.uk/property-to-rent/horley/3-bed-semi-detached-house-newman-road-rh6/2987556" target="_blank" rel="noopener"><span><strong>Horley</strong><br>£2,000 pcm<br>Newman Road, Horley, RH6</span></a><a class="saved-item" href="https://www.rightmove.co.uk/properties/92401386" target="_blank" rel="noopener"><span><strong>Guildford</strong><br>£2,200 pcm<br>Downing Avenue, Guildford, Surrey, GU2</span></a><a class="saved-item" href="https://www.rightmove.co.uk/properties/92584404" target="_blank" rel="noopener"><span><strong>Woking</strong><br>£1,900 pcm<br>Vale Farm Road, Woking</span></a><a class="saved-item" href="https://www.rightmove.co.uk/properties/92840691" target="_blank" rel="noopener"><span><strong>West Byfleet</strong><br>£2,100 pcm<br>Weybarton </span></a><a class="saved-item" href="https://www.rightmove.co.uk/properties/92280510" target="_blank" rel="noopener"><span><strong>Crawley</strong><br>£1,900 pcm<br>Sharon Close, Crawley</span></a></div></section>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button id="t-homes" role="tab" data-tab="homes" aria-selected="true">All homes<span class="count" id="c-homes"></span></button>
+    <button id="t-together" role="tab" data-tab="together" aria-selected="false">Grant &amp; Kelly<span class="count" id="c-together"></span></button>
+    <button id="t-prefs" role="tab" data-tab="prefs" aria-selected="false">What we like</button>
+  </nav>
+  <div class="sendbar" id="sendbar">
+    <button class="btn" id="send">Send my ratings to <span id="send-to">Kelly</span></button>
+    <span class="sync" id="send-msg"></span>
+  </div>
+
+  <section id="view-homes" role="tabpanel" aria-labelledby="t-homes" class="stack">
+    <div class="bar">
+      <div class="filters" role="group" aria-label="Show">
+        <button id="f-all" data-f="all" aria-pressed="true">All</button>
+        <button id="f-unrated" data-f="unrated" aria-pressed="false">Not rated by me</button>
+        <button id="f-love" data-f="love" aria-pressed="false">My thumbs up</button>
+        <button id="f-no" data-f="no" aria-pressed="false">My thumbs down</button>
+      </div>
+      <span class="sync" id="sync"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="view-together" role="tabpanel" aria-labelledby="t-together" class="together" hidden></section>
+  <section id="view-prefs" role="tabpanel" aria-labelledby="t-prefs" hidden></section>
+
+</div>
+
+<script>
+const HOMES = [];
+const MODE = "local";
+const PEOPLE = {grant:"Grant", kelly:"Kelly"};
+const SECTIONS = [
+  {title:"📍 The Location", pairs:[
+    ["Street feels safe and quiet", "Street is noisy or near a main road"],
+    ["Good transport links close by", "Long walk to transport"]]},
+  {title:"🎨 The Style & Vibe", pairs:[
+    ["Modern, clean, move-in ready", "Dated decor that needs updating"],
+    ["Lots of natural light", "Dark or gloomy feel"]]},
+  {title:"🏠 The Layout & Liveability", pairs:[
+    ["Open-plan kitchen and living space", "Cramped, separate kitchen"],
+    ["Private garden", "No garden or only a shared one"]]},
+  {title:"🛠️ The Fixtures & Fittings", pairs:[
+    ["Large bathroom, good shower or bath", "Tiny bathroom or weak shower"],
+    ["Wood or laminate flooring", "Stained or cheap carpets"]]},
+];
+const LIKES = SECTIONS.flatMap(s => s.pairs.map(p => p[0]));
+const DISLIKES = SECTIONS.flatMap(s => s.pairs.map(p => p[1]));
+const VERDICT = {love:"Thumbs up", maybe:"Maybe", no:"Thumbs down"};
+const ICON = {
+  love:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10h4zM7 10l4-8a3 3 0 0 1 3 3v4h5.5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.1 21H7"/></svg>',
+  no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V3h4v11h-4zM17 14l-4 8a3 3 0 0 1-3-3v-4H4.5a2 2 0 0 1-2-2.3l1.4-8A2 2 0 0 1 5.9 3H17"/></svg>',
+  maybe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>'
+};
+const ratings = {grant:{}, kelly:{}};   // person -> id -> {verdict, likes[], dislikes[], note}
+let person = "grant", tab = "homes", filter = "all", db = null;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap = s => s.replace(/^\w/, c => c.toUpperCase());
+function styleName(h){
+  const era = h.tags.filter(t => !["modern","extended","bungalow","town house"].includes(t));
+  let base = h.base === "house" ? "house" : h.base;
+  const lead = era.length ? cap(era[0]) + " " : (h.tags.includes("modern") ? "Modern " : "");
+  const noun = /(bungalow|house)$/i.test(base) ? base : base + " house";
+  return cap(lead + noun.replace(/^house$/, "house"));
+}
+const r = (p, id) => ratings[p][id] || {};
+const verdictChip = (p, id) => {
+  const v = r(p, id).verdict;
+  return `<span class="vote ${p} ${v ? "v-"+v : "v-none"}" title="${PEOPLE[p]}: ${v ? VERDICT[v] : "not rated"}">${PEOPLE[p][0]} ${v ? ICON[v] : "–"}</span>`;
+};
+
+function card(h, i){
+  const s = r(person, h.id);
+  const walk = h.walk ? `${Math.round(h.walk)} min ${h.access === "walk" ? "walk" : "walk (bus likely)"}` : "";
+  return `<article class="card" data-id="${h.id}">
+    <div class="photo">${h.img ? `<img src="${h.img}" alt="Photo of ${esc(h.address)}" loading="${i<6?"eager":"lazy"}">` : ""}
+      <span class="num">${String(i+1).padStart(2,"0")}</span>
+      <span class="votes">${verdictChip("grant", h.id)}${verdictChip("kelly", h.id)}</span>
+      <span class="price">£${Number(h.price).toLocaleString("en-GB")} pcm</span></div>
+    <div class="body">
+      <div><h3 class="style">${esc(styleName(h))}</h3><p class="addr">${esc(h.address)}</p></div>
+      <dl class="facts">
+        <dt>Station</dt><dd>${esc(h.station)} · ${walk}</dd>
+        <dt>Line</dt><dd>Direct to ${esc(h.line)}</dd>
+        <dt>Home</dt><dd>${esc(h.beds)} beds · garden ${esc(h.garden)} · parking ${esc(h.parking==="likely"?"stated":h.parking)}</dd>
+      </dl>
+      ${h.tags.length ? `<div class="chips">${h.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}</div>` : ""}
+      <p class="desc" id="desc-${h.id}">${esc(h.desc)}</p>
+      <button class="more" data-more="${h.id}" aria-controls="desc-${h.id}">Read more</button>
+      <div class="rate" style="--person:var(--${person})">
+        <div class="rate-head"><b>${PEOPLE[person]}</b>'s verdict</div>
+        <div class="verdict" role="group" aria-label="${PEOPLE[person]}'s verdict">
+          ${["love","no"].map(v=>`<button id="v-${h.id}-${v}" data-v="${v}" aria-pressed="${s.verdict===v}">${ICON[v]}${VERDICT[v]}</button>`).join("")}
+        </div>
+        <textarea id="n-${h.id}" data-note="${h.id}" placeholder="${PEOPLE[person]}'s note, e.g. love the bay window, road looks busy" aria-label="${PEOPLE[person]}'s note">${esc(s.note||"")}</textarea>
+      </div>
+      <a class="link" href="${esc(h.url)}" target="_blank" rel="noopener">View the listing on ${esc(h.sourceName)} ↗</a>
+    </div></article>`;
+}
+
+function renderHomes(){
+  const shown = HOMES.map((h,i)=>[h,i]).filter(([h]) => {
+    const v = r(person, h.id).verdict;
+    return filter==="all" || (filter==="unrated" ? !v : v===filter);
+  });
+  document.getElementById("grid").innerHTML = shown.length ? shown.map(([h,i])=>card(h,i)).join("")
+    : `<p class="empty">Nothing here yet for ${PEOPLE[person]}.</p>`;
+}
+
+function row(h){
+  const i = HOMES.indexOf(h);
+  const notes = ["grant","kelly"].map(p => r(p,h.id).note ? `<span><b style="color:var(--${p})">${PEOPLE[p]}:</b> ${esc(r(p,h.id).note)}</span>` : "").join("");
+  return `<div class="row">${h.img ? `<img src="${h.img}" alt="">` : "<span></span>"}
+    <div><p class="t">${String(i+1).padStart(2,"0")} · ${esc(styleName(h))}</p>
+      <p class="s">${esc(h.address)} · £${Number(h.price).toLocaleString("en-GB")} pcm · ${esc(h.station)} ${h.walk?Math.round(h.walk)+" min":""}</p>
+      ${notes ? `<p class="notes">${notes}</p>` : ""}
+      <a class="link" href="${esc(h.url)}" target="_blank" rel="noopener">View listing ↗</a></div>
+    <div class="vs">${verdictChip("grant",h.id)}${verdictChip("kelly",h.id)}</div></div>`;
+}
+
+function renderTogether(){
+  const g = id => r("grant",id).verdict, k = id => r("kelly",id).verdict;
+  const both = HOMES.filter(h => g(h.id)==="love" && k(h.id)==="love");
+  const disagree = HOMES.filter(h => g(h.id) && k(h.id) && g(h.id)!==k(h.id) && (g(h.id)==="love"||k(h.id)==="love"||g(h.id)==="no"||k(h.id)==="no"));
+  const bothNo = HOMES.filter(h => g(h.id)==="no" && k(h.id)==="no");
+  const waiting = HOMES.filter(h => !g(h.id) || !k(h.id));
+  const block = (title, hint, list, empty) => `<div class="group"><h2>${title} <small>${list.length}</small></h2><p class="hint">${hint}</p>
+    <div class="rows">${list.length ? list.map(row).join("") : `<p class="empty">${empty}</p>`}</div></div>`;
+  document.getElementById("view-together").innerHTML =
+    block("You both like", "Thumbs up from Grant and Kelly. These set the style the search looks for first.", both, "No homes with two thumbs up yet.") +
+    block("You disagree", "One likes it, the other doesn't, or one is unsure. Worth a quick chat about why.", disagree, "No disagreements so far.") +
+    block("Neither of you", "Two thumbs down. The search will score this kind of home lower.", bothNo, "Nothing ruled out by both of you yet.") +
+    `<p class="sync">${waiting.length} of ${HOMES.length} homes still need a verdict from ${["grant","kelly"].filter(p => HOMES.some(h=>!r(p,h.id).verdict)).map(p=>PEOPLE[p]).join(" and ") || "nobody"}.</p>`;
+  document.getElementById("c-together").textContent = both.length ? `${both.length} agreed` : "";
+}
+
+function tallyFor(p){
+  const loved = HOMES.filter(h => r(p,h.id).verdict==="love"), nos = HOMES.filter(h => r(p,h.id).verdict==="no");
+  const count = (list, key) => { const c = {}; list.forEach(h => (r(p,h.id)[key]||[]).forEach(x => c[x]=(c[x]||0)+1)); return c; };
+  const likes = count(HOMES,"likes"), dislikes = count(HOMES,"dislikes");
+  const styles = {}; loved.forEach(h => styles[styleName(h)] = (styles[styleName(h)]||0)+1);
+  const noStyles = {}; nos.forEach(h => noStyles[styleName(h)] = (noStyles[styleName(h)]||0)+1);
+  const avg = list => list.length ? Math.round(list.reduce((a,h)=>a+Number(h.price),0)/list.length) : null;
+  const notes = HOMES.filter(h => r(p,h.id).note).map(h => ({h, note:r(p,h.id).note, v:r(p,h.id).verdict}));
+  return {loved, nos, likes, dislikes, styles, noStyles, avgLoved:avg(loved), notes};
+}
+function bars(obj, neg){
+  const e = Object.entries(obj).sort((a,b)=>b[1]-a[1]); if (!e.length) return `<p class="none">Nothing yet.</p>`;
+  const max = e[0][1];
+  return `<div class="bars">${e.map(([k,v])=>`<div class="barrow${neg?" neg":""}"><span>${esc(k)}</span><span class="track"><span class="fill" style="width:${Math.round(v/max*100)}%"></span></span><b>${v}</b></div>`).join("")}</div>`;
+}
+function renderPrefs(){
+  const col = p => { const t = tallyFor(p);
+    return `<div class="panel pref" style="--person:var(--${p})"><h3><i></i>${PEOPLE[p]}</h3>
+      <p class="sync">${t.loved.length} thumbs up · ${t.nos.length} thumbs down${t.avgLoved ? ` · liked homes average £${t.avgLoved.toLocaleString("en-GB")} pcm` : ""}</p>
+      <p class="sub">Styles given a thumbs up</p>${bars(t.styles)}
+      <p class="sub">Styles given a thumbs down</p>${bars(t.noStyles, true)}
+      <p class="sub">Notes</p>${t.notes.length ? `<ul>${t.notes.map(n=>`<li><b>${String(HOMES.indexOf(n.h)+1).padStart(2,"0")}</b> ${n.v?`(${VERDICT[n.v].toLowerCase()}) `:""}${esc(n.note)}</li>`).join("")}</ul>` : `<p class="none">No notes yet.</p>`}
+    </div>`; };
+  const g = tallyFor("grant"), k = tallyFor("kelly");
+  const sharedLikes = Object.keys(g.likes).filter(x => k.likes[x]);
+  const sharedDislikes = Object.keys(g.dislikes).filter(x => k.dislikes[x]);
+  const topic = i => LIKES[i].replace(/,.*$/, "");
+  const clash = LIKES.map((like, i) => (g.likes[like] && k.dislikes[DISLIKES[i]]) || (k.likes[like] && g.dislikes[DISLIKES[i]]) ? topic(i) : null).filter(Boolean);
+  const both = `<div class="panel pref" style="--person:var(--ink)"><h3><i></i>Both of you</h3>
+      <p class="sub">You both like</p>${sharedLikes.length ? `<ul>${sharedLikes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="none">Nothing in common yet.</p>`}
+      <p class="sub">You both don't like</p>${sharedDislikes.length ? `<ul>${sharedDislikes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="none">Nothing in common yet.</p>`}
+      <p class="sub">One likes, the other doesn't</p>${clash.length ? `<ul>${[...new Set(clash)].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="none">No clashes yet.</p>`}
+    </div>`;
+  document.getElementById("view-prefs").innerHTML = `<div class="prefs">${col("grant")}${col("kelly")}</div>`;
+}
+
+function renderProgress(){
+  const n = p => HOMES.filter(h => r(p,h.id).verdict).length;
+  document.getElementById("progress").textContent = `Grant ${n("grant")}/${HOMES.length} · Kelly ${n("kelly")}/${HOMES.length} rated`;
+  document.getElementById("c-homes").textContent = HOMES.length;
+  document.getElementById("send-to").textContent = PEOPLE[person === "grant" ? "kelly" : "grant"];
+}
+function render(){
+  renderProgress();
+  if (tab==="homes") renderHomes();
+  if (tab==="together") renderTogether();
+  if (tab==="prefs") renderPrefs();
+  if (tab!=="together") renderTogetherCount();
+}
+function renderTogetherCount(){
+  const both = HOMES.filter(h => r("grant",h.id).verdict==="love" && r("kelly",h.id).verdict==="love").length;
+  document.getElementById("c-together").textContent = both ? `${both} agreed` : "";
+}
+
+// ---- storage: shared database on claude.ai, this device's storage anywhere else
+const KEY = "house-style-board-round-12";
+const setSync = t => document.getElementById("sync").textContent = t;
+function persistLocal(){ try{ localStorage.setItem(KEY, JSON.stringify(ratings)); return true; }catch(e){ return false; } }
+const timers = {};
+function save(p, id){
+  persistLocal();
+  if (!db){ setSync(MODE==="db" ? "Saved on this device only" : "Saved on this device"); return; }
+  clearTimeout(timers[p+id]);
+  timers[p+id] = setTimeout(async () => {
+    setSync("Saving…");
+    const s = r(p,id), h = HOMES.find(x=>x.id===id);
+    try{
+      await db.doc(`ratings_${p}/${id}`).set({person:p, verdict:s.verdict||null, likes:s.likes||[], dislikes:s.dislikes||[], note:s.note||"", url:h.url, address:h.address, style:styleName(h), price:Number(h.price), updatedAt:new Date().toISOString()});
+      setSync("Saved");
+    }catch(e){ setSync(e.code==="unavailable" ? "Couldn't save just now; your next change will retry" : "Couldn't save: " + (e.message||e.code)); }
+  }, 400);
+}
+
+// ---- send ratings as a link: one tap to send, one tap to open, no copying or pasting
+const other = p => p === "grant" ? "kelly" : "grant";
+const idx = id => HOMES.findIndex(h => h.id === id);
+function packRatings(p){
+  // Compact: home number -> [verdict letter, like bits, dislike bits, note]
+  const out = {};
+  Object.entries(ratings[p]).forEach(([id, s]) => {
+    const i = idx(id); if (i < 0) return;
+    const bits = (arr, list) => list.reduce((b, l, k) => b | ((arr||[]).includes(l) ? 1 << k : 0), 0);
+    if (!s.verdict && !(s.likes||[]).length && !(s.dislikes||[]).length && !s.note) return;
+    out[i] = [({love:"u", maybe:"m", no:"d"})[s.verdict] || "", bits(s.likes, LIKES), bits(s.dislikes, DISLIKES), s.note || ""];
+  });
+  return btoa(unescape(encodeURIComponent(JSON.stringify({p, r:out})))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function unpackRatings(code){
+  const json = decodeURIComponent(escape(atob(code.replace(/-/g,"+").replace(/_/g,"/"))));
+  const {p, r:packed} = JSON.parse(json);
+  if (!PEOPLE[p]) throw new Error("unknown person");
+  const unbits = (b, list) => list.filter((l, k) => b & (1 << k));
+  const res = {};
+  Object.entries(packed).forEach(([i, [v, lb, db, note]]) => {
+    const h = HOMES[+i]; if (!h) return;
+    res[h.id] = {verdict: ({u:"love", m:"maybe", d:"no"})[v] || null, likes: unbits(lb, LIKES), dislikes: unbits(db, DISLIKES), note};
+  });
+  return {p, res};
+}
+document.getElementById("send").addEventListener("click", async () => {
+  const msg = document.getElementById("send-msg");
+  const rated = HOMES.filter(h => r(person, h.id).verdict).length;
+  if (!rated){ msg.textContent = `${PEOPLE[person]} hasn't rated any homes yet.`; return; }
+  const url = `${location.origin}${location.pathname}?who=${other(person)}#r=${packRatings(person)}`;
+  const text = `${PEOPLE[person]} has rated ${rated} of the ${HOMES.length} homes. Tap to see them next to yours:`;
+  if (navigator.share){ try{ await navigator.share({title:"House style board", text, url}); msg.textContent = "Sent"; return; }catch(e){ if (e.name==="AbortError") return; } }
+  window.open(`https://wa.me/?text=${encodeURIComponent(text + " " + url)}`, "_blank", "noopener");
+  msg.textContent = "Opening WhatsApp";
+});
+function takeRatingsFromLink(){
+  // A link can carry one person's ratings or both: #r=<code>&r=<code>
+  const codes = [...location.hash.matchAll(/r=([A-Za-z0-9_-]+)/g)].map(m => m[1]); if (!codes.length) return;
+  const added = [];
+  codes.forEach(c => { try{ const {p, res} = unpackRatings(c); ratings[p] = res; added.push(PEOPLE[p]); }catch(e){} });
+  persistLocal();
+  document.getElementById("send-msg").textContent = added.length
+    ? `${added.join(" and ")}'s ratings added` : "That link didn't open the ratings. Ask for it to be sent again.";
+  history.replaceState(null, "", location.pathname + location.search);
+}
+
+// ---- interactions
+document.addEventListener("click", e => {
+  const pb = e.target.closest("[data-person]");
+  if (pb){ person = pb.dataset.person; document.querySelectorAll("[data-person]").forEach(b=>b.setAttribute("aria-pressed", b===pb)); render(); return; }
+  const tb = e.target.closest("[data-tab]");
+  if (tb){ tab = tb.dataset.tab; document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected", b===tb));
+    ["homes","together","prefs"].forEach(t => document.getElementById("view-"+t).hidden = t!==tab); render(); return; }
+  const f = e.target.closest("[data-f]");
+  if (f){ filter = f.dataset.f; document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed", b===f)); renderHomes(); return; }
+  const more = e.target.closest("[data-more]");
+  if (more){ const d = document.getElementById("desc-"+more.dataset.more); d.classList.toggle("open"); more.textContent = d.classList.contains("open") ? "Show less" : "Read more"; return; }
+  const cardEl = e.target.closest(".card"); if (!cardEl) return;
+  const id = cardEl.dataset.id; const s = ratings[person][id] = ratings[person][id] || {};
+  const v = e.target.closest("[data-v]"), l = e.target.closest("[data-like]"), d = e.target.closest("[data-dislike]");
+  if (v){
+    s.verdict = s.verdict===v.dataset.v ? null : v.dataset.v;
+    cardEl.querySelectorAll("[data-v]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===s.verdict));
+    cardEl.querySelector(".votes").innerHTML = verdictChip("grant", id) + verdictChip("kelly", id);
+  } else if (l || d){
+    const isLike = !!l, val = isLike ? l.dataset.like : d.dataset.dislike;
+    const key = isLike ? "likes" : "dislikes", opp = isLike ? "dislikes" : "likes";
+    const i = (isLike ? LIKES : DISLIKES).indexOf(val), oppVal = (isLike ? DISLIKES : LIKES)[i];
+    s[key] = (s[key]||[]).includes(val) ? s[key].filter(x=>x!==val) : [...(s[key]||[]), val];
+    if (s[key].includes(val)) s[opp] = (s[opp]||[]).filter(x=>x!==oppVal); // can't like and dislike the same thing
+    cardEl.querySelectorAll("[data-like]").forEach(b=>b.checked = (s.likes||[]).includes(b.dataset.like));
+    cardEl.querySelectorAll("[data-dislike]").forEach(b=>b.checked = (s.dislikes||[]).includes(b.dataset.dislike));
+  } else return;
+  renderProgress(); renderTogetherCount(); save(person, id);
+  if (filter!=="all" && v) renderHomes();
+});
+document.addEventListener("input", e => {
+  const n = e.target.closest("[data-note]"); if (!n) return;
+  const id = n.dataset.note; (ratings[person][id] = ratings[person][id] || {}).note = n.value; save(person, id);
+});
+
+// ---- boot
+try{ const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved){ ratings.grant = saved.grant||{}; ratings.kelly = saved.kelly||{}; } }catch(e){}
+takeRatingsFromLink();
+document.getElementById("mode-note").textContent = MODE==="db"
+  ? "Answers save to this page for both of you."
+  : "When you're done, tap Send my ratings and message the link to the other person. Opening it puts both sets of thumbs side by side.";
+if (MODE !== "db"){ const q = new URLSearchParams(location.search); const k = q.get("who"); if (k && PEOPLE[k]) person = k;
+  const v = q.get("view"); if (["homes","together","prefs"].includes(v)){ tab = v;
+    document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===v));
+    ["homes","together","prefs"].forEach(x => document.getElementById("view-"+x).hidden = x!==v); } }
+document.querySelectorAll("[data-person]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.person===person));
+render();
+setSync(MODE==="db" ? "Connecting…" : "Saved on this device");
+if (MODE==="db") (async () => {
+  db = await window.claude?.use?.("db") ?? null;
+  if (!db){ setSync("Saving on this device only"); return; }
+  setSync("Saves automatically");
+  ["grant","kelly"].forEach(p => db.collection(`ratings_${p}`).onSnapshot(snap => {
+    let changed = false;
+    snap.docs.forEach(d => {
+      if (document.activeElement?.dataset?.note === d.id && p === person) return; // don't overwrite typing
+      const x = d.data(), cur = JSON.stringify(ratings[p][d.id] || {});
+      const next = {verdict:x.verdict||null, likes:x.likes||[], dislikes:x.dislikes||[], note:x.note||""};
+      if (cur !== JSON.stringify(next)){ ratings[p][d.id] = next; changed = true; }
+    });
+    if (changed){ persistLocal(); render(); }
+  }, () => setSync("Live saving stopped; reload the page")));
+})();
+</script>
